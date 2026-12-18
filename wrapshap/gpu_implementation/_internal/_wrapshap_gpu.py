@@ -145,7 +145,8 @@ def shapBFE(shap_train: np.ndarray, shap_test: np.ndarray, y_pred_train: np.ndar
     _progress_bar(1, len(feature_names))
 
     full_metrics = {'train_pred_r2': full_r2_score.numpy()[0][0],
-                    'train_pred_mae': full_mae_score.numpy()[0][0]}
+                    'train_pred_mae': full_mae_score.numpy()[0][0],
+                    'time' : time.perf_counter() - t_start}
     if shap_test is not None and y_pred_test is not None:
         X_test_full = shap_test[:, [feature_names.index(f) for f in selected_features]]
         X_test_full_tensor = tf.constant(X_test_full.reshape(1, shap_test.shape[0], -1), dtype=tf.float32)
